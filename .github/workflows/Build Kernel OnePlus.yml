@@ -1443,16 +1443,16 @@ jobs:
           rm -rf ./AnyKernel3/.git
           mkdir -p kernel_workspace/kernel_platform/out/Final-Image-Find/
           image_path=""
-          if [ -d "./kernel_workspace/kernel_platform/common/out/" ]; then
-            image_path=$(find "./kernel_workspace/kernel_platform/common/out/" -name "Image" | head -n 1)
+          if [ -d "./kernel_workspace/kernel_platform/out/" ]; then
+            image_path=$(find "./kernel_workspace/kernel_platform/out/" -path "*msm-kernel-*" -name "Image" | head -n 1)
             if [ -n "$image_path" ]; then
-              echo "✅ 使用 make 编译的统一路径，成功找到 Image 文件"
+              echo "✅ 使用完整 msm-kernel (sun perf) Image，成功找到 Image 文件"
             fi
           fi
-          if [ -z "$image_path" ] && [ -d "./kernel_workspace/kernel_platform/out/" ]; then
-            image_path=$(find "./kernel_workspace/kernel_platform/out/" -name "Image" | head -n 1)
+          if [ -z "$image_path" ] && [ -d "./kernel_workspace/kernel_platform/common/out/" ]; then
+            image_path=$(find "./kernel_workspace/kernel_platform/common/out/" -name "Image" | head -n 1)
             if [ -n "$image_path" ]; then
-              echo "✅ 使用官方脚本编译，成功找到 Image 文件"
+              echo "✅ 回退到 make 编译的通用 GKI Image"
             fi
           fi
           if [ -z "$image_path" ]; then
